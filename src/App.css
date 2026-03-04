@@ -1,0 +1,105 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.lotto-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem;
+  background-color: #f8f9fa;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.balls-container {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  min-height: 80px;
+  align-items: center;
+}
+
+.placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+
+.ball {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.ball-yellow { background: radial-gradient(circle at 30% 30%, #fbc02d, #f9a825); color: #333; }
+.ball-blue { background: radial-gradient(circle at 30% 30%, #1e88e5, #1565c0); }
+.ball-red { background: radial-gradient(circle at 30% 30%, #e53935, #c62828); }
+.ball-grey { background: radial-gradient(circle at 30% 30%, #757575, #616161); }
+.ball-green { background: radial-gradient(circle at 30% 30%, #43a047, #2e7d32); }
+
+.animate-pop {
+  animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.generate-btn {
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  background-color: #ffc107;
+  color: #333;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+}
+
+.generate-btn:hover {
+  background-color: #ffb300;
+  transform: translateY(-2px);
+}
+
+.generate-btn:active {
+  transform: translateY(0);
+}
+
+.reset-btn {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+
+.reset-btn:hover {
+  color: #555;
+}
