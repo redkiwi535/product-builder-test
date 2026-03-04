@@ -1,8 +1,25 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 function App() {
   const [numbers, setNumbers] = useState<number[]>([])
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('lotto-theme')
+      if (saved === 'light' || saved === 'dark') return saved
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+    return 'light'
+  })
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    localStorage.setItem('lotto-theme', theme)
+  }, [theme])
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'light' ? 'dark' : 'light')
+  }
 
   const generateNumbers = () => {
     const lottoNumbers: number[] = []
@@ -25,6 +42,12 @@ function App() {
 
   return (
     <div className="lotto-container">
+      <div className="theme-toggle">
+        <button onClick={toggleTheme} className="theme-btn">
+          {theme === 'light' ? '🌙 다크 모드' : '☀️ 라이트 모드'}
+        </button>
+      </div>
+
       <h1>로또 번호 추천기</h1>
       <p className="subtitle">당신의 행운의 숫자를 확인해보세요!</p>
       
@@ -40,9 +63,11 @@ function App() {
         )}
       </div>
 
-      <button className="generate-btn" onClick={generateNumbers}>
-        번호 생성하기
-      </button>
+      <div className="actions">
+        <button className="generate-btn" onClick={generateNumbers}>
+          번호 생성하기
+        </button>
+      </div>
 
       {numbers.length > 0 && (
         <button className="reset-btn" onClick={() => setNumbers([])}>

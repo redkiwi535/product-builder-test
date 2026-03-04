@@ -1,3 +1,22 @@
+:root {
+  --bg-color: #f8f9fa;
+  --card-bg: #ffffff;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-placeholder: #aaaaaa;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --btn-shadow: rgba(255, 193, 7, 0.3);
+}
+
+[data-theme='dark'] {
+  --bg-color: #1a1a1a;
+  --card-bg: #2d2d2d;
+  --text-primary: #f0f0f0;
+  --text-secondary: #bbbbbb;
+  --text-placeholder: #555555;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
 #root {
   max-width: 1280px;
   margin: 0 auto;
@@ -5,25 +24,54 @@
   text-align: center;
 }
 
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
+}
+
 .lotto-container {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2rem;
   padding: 3rem;
-  background-color: #f8f9fa;
+  background-color: var(--card-bg);
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px var(--shadow);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.theme-btn {
+  background: none;
+  border: 1px solid var(--text-placeholder);
+  color: var(--text-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.theme-btn:hover {
+  background-color: var(--bg-color);
 }
 
 h1 {
   font-size: 2.5rem;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
 }
 
 .subtitle {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 1.1rem;
 }
 
@@ -33,10 +81,11 @@ h1 {
   justify-content: center;
   min-height: 80px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .placeholder {
-  color: #aaa;
+  color: var(--text-placeholder);
   font-style: italic;
 }
 
@@ -69,6 +118,11 @@ h1 {
   100% { transform: scale(1); opacity: 1; }
 }
 
+.actions {
+  display: flex;
+  gap: 1rem;
+}
+
 .generate-btn {
   padding: 1rem 2rem;
   font-size: 1.2rem;
@@ -79,7 +133,7 @@ h1 {
   border-radius: 50px;
   cursor: pointer;
   transition: transform 0.2s, background-color 0.2s;
-  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+  box-shadow: 0 4px 15px var(--btn-shadow);
 }
 
 .generate-btn:hover {
@@ -94,12 +148,12 @@ h1 {
 .reset-btn {
   background: none;
   border: none;
-  color: #888;
+  color: var(--text-secondary);
   cursor: pointer;
   text-decoration: underline;
   font-size: 0.9rem;
 }
 
 .reset-btn:hover {
-  color: #555;
+  color: var(--text-primary);
 }
